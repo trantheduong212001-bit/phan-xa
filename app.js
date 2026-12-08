@@ -12,7 +12,7 @@ import { veSaoLuu } from './man-sao-luu.js';
 import { cheDoPhat } from './js/phien-am-thanh.js';
 import { veGiaoTrinh, veBai, veBuoi, veOGiaoTrinhHomNay } from './man-giao-trinh.js';
 
-const APP_PHIEN_BAN = '0.9.0';
+const APP_PHIEN_BAN = '0.9.1';
 cheDoPhat();   // mở app là gỡ ngay chế độ "gọi điện" nếu Safari đang kẹt từ lần dùng micro trước
 const THU_TOI_DA_GIAY = 15;
 

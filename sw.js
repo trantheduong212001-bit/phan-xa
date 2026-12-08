@@ -1,6 +1,6 @@
 // Lưu sẵn toàn bộ app để mở được khi mất mạng.
 // Mỗi bản mới: đổi PHIEN_BAN (bộ kiểm bắt khớp với app.js) và thêm tệp mới vào TEP (bộ kiểm bắt thiếu).
-const PHIEN_BAN = '0.9.0';
+const PHIEN_BAN = '0.9.1';
 const KHO_DEM = 'phanxa-' + PHIEN_BAN;
 const TEP = [
   './',
@@ -53,6 +53,15 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Trang mở đầu: lấy trên mạng trước, mất mạng mới dùng bản lưu sẵn.
+  // Nhờ vậy sửa trang trên GitHub là máy thấy ngay, không kẹt bản cũ (lỗi 29/10/2026).
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(res => {
+      if (res.ok) { const ban = res.clone(); caches.open(KHO_DEM).then(c => c.put('./index.html', ban)); }
+      return res;
+    }).catch(() => caches.match('./index.html')));
+    return;
+  }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(da =>
     da || fetch(req).catch(() => (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
 });
